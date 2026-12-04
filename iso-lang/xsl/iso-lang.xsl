@@ -39,6 +39,18 @@
     <xsl:sequence select="tokenize(document('')//tr:langs/tr:lang[$lang = @code]/@alt, '\s')"/>
   </xsl:function>
   
+  <xsl:function name="tr:iso639-1-lang-to-hr-langname" as="xs:string*">
+    <xsl:param name="code" as="xs:string"/>
+    <xsl:param name="lang" as="xs:string"/>
+    <xsl:variable name="name" select="concat('value-', $lang)"/>
+    <xsl:sequence select="document('')//tr:langs/tr:lang[$code = @code]/@*[name() = $name]"/>
+  </xsl:function>
+  
+  <xsl:function name="tr:iso639-1-lang-to-hr-langname" as="xs:string*">
+    <xsl:param name="code" as="xs:string"/>
+    <xsl:sequence select="document('')//tr:langs/tr:lang[$code = @code]/@value"/>
+  </xsl:function>
+  
   <tr:langs>
     <tr:lang code="alpha2" dir="ltr" value="English" value-de="Englisch"/>
     <tr:lang code="ab" dir="ltr" alt="abk" value="Abkhazian" value-de="Abchasisch"/>
