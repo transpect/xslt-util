@@ -51,8 +51,12 @@
     <xsl:sequence select="document('')//tr:langs/tr:lang[$code = @code]/@value"/>
   </xsl:function>
   
+  <xsl:function name="tr:hr-langname-to-iso639-1" as="xs:string*">
+    <xsl:param name="lang" as="xs:string"/>
+    <xsl:sequence select="document('')//tr:langs/tr:lang[matches(@value, $lang,'i')]/@code"/>
+  </xsl:function>
+  
   <tr:langs>
-    <tr:lang code="alpha2" dir="ltr" value="English" value-de="Englisch"/>
     <tr:lang code="ab" dir="ltr" alt="abk" value="Abkhazian" value-de="Abchasisch"/>
     <tr:lang code="aa" dir="ltr" alt="aar" value="Afar" value-de="Afar"/>
     <tr:lang code="af" dir="ltr" alt="afr" value="Afrikaans" value-de="Afrikaans"/>
